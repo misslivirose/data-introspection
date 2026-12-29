@@ -1,0 +1,5 @@
+# Keeps links to old page addresses working.
+- { from: /personal-database/, to: /toolkit/personal-database/ }
+- { from: /local-agent/, to: /toolkit/local-agent/ }
+- { from: /visualizations/, to: /showcase/visualizations/ }
+- { from: /related-work/, to: /showcase/related-work/ }

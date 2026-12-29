@@ -1,0 +1,16 @@
+{% extends "page.njk" %}
+{% block after %}
+{% for group in showcase %}
+<h2>{{ group.title }}</h2>
+<div class="cards">
+  {% for item in group["items"] %}
+  <article>
+    {% if item.image %}<img{% if item.fill %} class="fill"{% endif %} src="{{ item.image }}" alt="" loading="lazy">{% endif %}
+    <h3><a href="{{ item.link }}">{{ item.title }}</a></h3>
+    {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+    {% if item.links %}<p class="links">{% for l in item.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

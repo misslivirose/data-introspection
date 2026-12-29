@@ -1,0 +1,57 @@
+# Showcase cards. Only `title` and `link` are required.
+#   link, image   a path within the site, or a full https:// address
+#   text          one line about it
+#   fill: true    crop the image to fill its frame (for pictures, not charts)
+#   links         extra links under the text
+
+- title: Data Stories
+  items:
+    - title: Search the Sky
+      link: https://liverickson.com/search-the-sky/
+      image: https://liverickson.com/content/images/2026/12/sky.jpg
+      fill: true
+      text: Over 40,000 Google searches since 2013. Every one of them becomes a star.
+      links:
+        - { label: Explore the data, url: "https://liverickson.com/search-the-sky/" }
+        - { label: How I did it, url: "https://liverickson.com/building-a-search-sky/" }
+    - title: Flights Not Taken
+      link: https://liverickson.com/flights-not-taken/
+      image: https://liverickson.com/content/images/2026/12/flights.jpg
+      fill: true
+      text: Every flight I searched for on Google Flights. Only the gold ones became trips.
+      links:
+        - { label: Explore the data, url: "https://liverickson.com/flights-not-taken/" }
+        - { label: How I did it, url: "https://liverickson.com/building-flights-not-taken/" }
+    - title: Band Class
+      link: https://liverickson.com/band-class/
+      image: https://liverickson.com/content/images/2026/12/band.jpg
+      fill: true
+      text: 14 years of Spotify streaming history, as a band class made up of my past selves.
+      links:
+        - { label: Explore the data, url: "https://liverickson.com/band-class/" }
+        - { label: How I did it, url: "https://liverickson.com/introducing-band-class/" }
+- title: Visualizations
+  items:
+    - title: Total Monthly Mean
+      link: /showcase/visualizations/#total-monthly-mean
+      image: /img/monthly_with_trendline.png
+      text: Graphing the mean sentiment of all messages in a monthly period with a trendline.
+    - title: Polarity of Facebook messages
+      link: /showcase/visualizations/#polarity-of-facebook-messages
+      image: /img/sentiment_over_time.png
+      text: A trendline of positivity in Facebook messages and how it changes month over month.
+    - title: Word Cloud
+      link: /showcase/visualizations/#word-cloud
+      image: /img/sentiment_wordcloud.png
+      text: A word cloud generated with python using the WordCloud package, scaled with frequency of sentiment.
+- title: Related Projects
+  items:
+    - title: Archivist
+      link: /showcase/related-work/#archivist
+      text: Archivist is a desktop interface for analyzing your Facebook archives.
+    - title: Memory Cache
+      link: /showcase/related-work/#memory-cache
+      text: Memory Cache was our first exploration into personal data archive.
+    - title: Stardust
+      link: /showcase/related-work/#stardust
+      text: Stardust is a multi-user chat agent that supports message synchronization between multiple users and a chat agent.

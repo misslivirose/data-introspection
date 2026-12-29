@@ -1,0 +1,11 @@
+---
+layout: false
+pagination: { data: redirects, size: 1, alias: r }
+permalink: "{{ r.from }}index.html"
+---
+<!doctype html>
+<meta charset="utf-8">
+<title>{{ site.name }}</title>
+<link rel="canonical" href="{{ site.url }}{{ r.to }}">
+<meta http-equiv="refresh" content="0; url={{ r.to }}">
+<a href="{{ r.to }}">{{ site.url }}{{ r.to }}</a>

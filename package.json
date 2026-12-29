@@ -1,0 +1,16 @@
+{
+  "name": "data-introspection",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/lora": "^6.0.1",
+    "js-yaml": "^5.6.2",
+    "markdown-it-anchor": "^10.1.1"
+  }
+}

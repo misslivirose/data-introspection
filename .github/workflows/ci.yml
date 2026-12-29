@@ -1,30 +1,29 @@
-name: ci 
+name: ci
 on:
   push:
     branches:
-      - master 
       - main
 permissions:
   contents: write
+concurrency:
+  group: deploy
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure Git Credentials
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # GitHub Pages serves the gh-pages branch, which holds only the built site
+      - name: Publish to gh-pages
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-      - uses: actions/setup-python@v5
-        with:
-          python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV 
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache 
-          restore-keys: |
-            mkdocs-material-
-      - run: pip install mkdocs-material 
-      - run: pip install mkdocs-pdf
-      - run: mkdocs gh-deploy --force
+          touch _site/.nojekyll
+          git add --force _site
+          commit=$(git commit-tree "$(git write-tree --prefix=_site/)" -m "Deploy $GITHUB_SHA")
+          git push --force origin "$commit:refs/heads/gh-pages"

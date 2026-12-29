@@ -33,6 +33,9 @@ Basic python scripts can be used to extract information from the raw archive dat
 You may want to create additional tables to join with your messages to find additional trends and perform further reflection. One example could be to create a table in `db.sqlite` that stores relationships or places that you've lived.
 
 ```
-CREATE TABLE relationships (YEAR integer, MONTH integer, PARTNER string);
+CREATE TABLE relationships (
+    YEAR integer,
+    MONTH integer,
+    PARTNER string);
 ```
 The above schema shows how you might represent romantic relationships over time.

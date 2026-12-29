@@ -1,0 +1,15 @@
+{% extends "base.njk" %}
+{% block main %}
+<div class="layout">
+  {% for s in nav %}{% for p in s.pages %}{% if p.url == page.url %}
+  <nav class="section" aria-label="{{ s.label }}">
+    {% for q in s.pages %}<a href="{{ q.url }}"{% if q.url == page.url %} aria-current="page"{% endif %}>{{ q.label }}</a>{% endfor %}
+  </nav>
+  {% endif %}{% endfor %}{% endfor %}
+  <main id="content">
+    <h1>{{ title }}</h1>
+    {{ content | safe }}
+    {% block after %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

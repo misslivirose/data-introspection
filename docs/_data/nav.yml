@@ -1,0 +1,19 @@
+# The site menu. To add a page: create its Markdown file, then list it here.
+- label: Introduction
+  url: /introduction/
+  pages:
+    - { label: Introduction, url: /introduction/ }
+    - { label: Zine, url: /introduction/zine/ }
+- label: Toolkit
+  url: /toolkit/personal-database/
+  pages:
+    - { label: Creating a Personal Database, url: /toolkit/personal-database/ }
+    - { label: Using AI for Sentiment Analysis, url: /toolkit/local-agent/ }
+- label: Showcase
+  url: /showcase/
+  pages:
+    - { label: Showcase, url: /showcase/ }
+    - { label: Visualizations, url: /showcase/visualizations/ }
+    - { label: Related Work, url: /showcase/related-work/ }
+- label: Our Inspiration
+  url: /projects-we-love/

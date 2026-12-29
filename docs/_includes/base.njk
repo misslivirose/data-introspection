@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title != site.name %}{{ title }} - {% endif %}{{ site.name }}</title>
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="name" href="/">{{ site.name }}</a>
+    <nav aria-label="Main">
+      {% for s in nav %}
+      {% set here = page.url == s.url %}
+      {% for p in s.pages %}{% if p.url == page.url %}{% set here = true %}{% endif %}{% endfor %}
+      <a href="{{ s.url }}"{% if here %} aria-current="true"{% endif %}>{{ s.label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  {% block main %}{% endblock %}
+  <footer>
+    <p>{{ site.copyright }}</p>
+    <p>{% for l in site.links %}<a href="{{ l.url }}"{% if l.me %} rel="me"{% endif %}>{{ l.label }}</a>{% endfor %}</p>
+  </footer>
+</body>
+</html>
