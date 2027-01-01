@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Personal Database - The Data Introspection Project</title>
+  <link rel="canonical" href="https://misslivirose.github.io/data-introspection/toolkit/personal-database/">
+  <meta property="og:title" content="Building a Personal Database">
+  <meta property="og:site_name" content="The Data Introspection Project">
+  <link rel="icon" href="/data-introspection/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/data-introspection/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="name" href="/data-introspection/">The Data Introspection Project</a>
+    <nav aria-label="Main">
+      
+      
+      
+      <a href="/data-introspection/introduction/">Introduction</a>
+      
+      
+      
+      <a href="/data-introspection/toolkit/personal-database/" aria-current="true">Toolkit</a>
+      
+      
+      
+      <a href="/data-introspection/showcase/">Showcase</a>
+      
+      
+      
+      <a href="/data-introspection/projects-we-love/">Our Inspiration</a>
+      
+    </nav>
+  </header>
+  
+<div class="layout">
+  
+  <nav class="section" aria-label="Toolkit">
+    <a href="/data-introspection/toolkit/personal-database/" aria-current="page">Creating a Personal Database</a><a href="/data-introspection/toolkit/local-agent/">Using AI for Sentiment Analysis</a>
+  </nav>
+  
+  <main id="content">
+    <h1>Building a Personal Database</h1>
+    <p>The first step of designing an intentional data introspection practice is to begin building a personal database of information. To do this, you will want to start by archiving and downloading your content from the social media platforms where you are active.</p>
+<p>Instructions for archiving content from different platforms can be found below.</p>
+<ul>
+<li><a href="https://www.facebook.com/help/284581436192616/">Meta platforms (Facebook, Instagram, WhatsApp)</a></li>
+<li><a href="https://www.linkedin.com/help/linkedin/answer/a1339364/downloading-your-account-data">LinkedIn</a></li>
+<li><a href="https://x.com/settings/download_your_data?lang=en">Twitter/X</a></li>
+</ul>
+<h2 id="database-designs" tabindex="-1">Database Designs</h2>
+<p>The Data Introspection Project contains several scripts for extracting content from archive files and storing them in a <code>SQLite</code> database. <strong>This is a work in progress</strong> and the database schema is likely to change, but for now, the following schema is being used:</p>
+<pre><code>CREATE TABLE content (
+    YEAR INTEGER,
+    MONTH INTEGER,
+    MESSAGE TEXT,
+    PLATFORM TEXT,
+    SENTIMENT TEXT,
+    SENTIMENT_SCORE REAL default 0.5);
+</code></pre>
+<p>If you want to be more granular in your database, include a <code>DAY INTEGER</code> or store the timestamp from the archive in a raw format. Each platform uses a different format, so you will want to convert to a consistent format if storing all content in a single database.</p>
+<blockquote>
+<p>Note: You may want to use different tables in your database for each platform that you important content from. Ultimately, your database design should reflect your own preferences for archival.</p>
+</blockquote>
+<h2 id="importing-content" tabindex="-1">Importing Content</h2>
+<p>Basic python scripts can be used to extract information from the raw archive data and save them to your database. Converting to <code>.csv</code> as an intermediate step can be helpful to reduce the amount of re-processing if you want to change your database schema. The <a href="https://github.com/misslivirose/data-introspection/blob/main/scripts/load_to_sql.py">load_to_sql.py</a> script gives an example of how to load <code>.csv</code> files into a database using the above schema.</p>
+<h2 id="creating-supplemental-data-tables" tabindex="-1">Creating Supplemental Data Tables</h2>
+<p>You may want to create additional tables to join with your messages to find additional trends and perform further reflection. One example could be to create a table in <code>db.sqlite</code> that stores relationships or places that you've lived.</p>
+<pre><code>CREATE TABLE relationships (
+    YEAR integer,
+    MONTH integer,
+    PARTNER string);
+</code></pre>
+<p>The above schema shows how you might represent romantic relationships over time.</p>
+
+    
+  </main>
+</div>
+
+  <footer>
+    <p>Copyright © 2024 - 2027 Liv Erickson</p>
+    <p><a href="https://github.com/misslivirose/data-introspection">GitHub</a><a href="https://linkedin.com/in/liv-erickson" rel="me">LinkedIn</a></p>
+  </footer>
+</body>
+</html>

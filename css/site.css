@@ -1,0 +1,103 @@
+/* One surface: the zine's paper. Everything is printed on it in brown ink,
+   with the cover's node colours as accents. White chart backgrounds are
+   multiplied into the paper so that they disappear. */
+@font-face { font-family: Lora; src: url(../fonts/lora-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Lora; src: url(../fonts/lora-latin-wght-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: Hanken; src: url(../fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Hanken; src: url(../fonts/hanken-grotesk-latin-wght-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #eee6da; --ink: #40363a; --soft: #6a5c5f; --rule: #40363a33;
+  --link: #33459c;
+  --blue: #3b74d1; --pink: #ea5f94; --yellow: #f2b51d; --teal: #17a986;
+  --serif: Lora, Georgia, serif;
+  --gutter: max(5vw, 1.25rem);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.65 Hanken, system-ui, sans-serif; overflow-x: clip; }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; margin: 0 0 2rem; }
+h2 { font-size: 1.6rem; margin: 3rem 0 1rem; }
+img { max-width: 100%; height: auto; mix-blend-mode: multiply; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--paper); padding: .5rem; }
+
+/* Header and footer */
+header, footer { padding: 1.5rem var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; }
+header { position: relative; z-index: 1; }
+.name { font: 500 1.1rem var(--serif); }
+header nav, footer p { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 0; }
+header a, footer a, .section a { color: inherit; text-decoration: none; padding: .4rem 0; }
+header a:hover, footer a:hover, .section a:hover { text-decoration: underline; }
+[aria-current] { text-decoration: underline 2px var(--pink) !important; text-underline-offset: .4em; }
+footer { margin-top: 6rem; font-size: .9375rem; color: var(--soft); }
+
+/* Reading pages */
+.layout { padding: clamp(2rem, 5vw, 4rem) var(--gutter) 0; display: grid; grid-template-columns: 13rem minmax(0, 44rem); gap: 0 4rem; }
+.layout > main:only-child { grid-column: 2; }
+.wide .layout { grid-template-columns: 13rem minmax(0, 1fr); }
+.section { display: flex; flex-direction: column; font-size: .9375rem; padding-top: .5rem; }
+blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 1px solid var(--ink); color: var(--soft); }
+code { font: .875em/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: 1rem 0; border-block: 1px solid var(--rule); }
+pre code { overflow-wrap: normal; }
+li { margin: .35rem 0; }
+
+/* Home */
+.hero { position: relative; margin-top: -5.5rem; padding: 5.5rem var(--gutter) 3rem; min-height: min(46rem, 92vh); display: flex; flex-direction: column; justify-content: center; }
+.hero::before { content: ""; position: absolute; inset: 0 0 0 46%; background: url(../img/hero.webp) center / cover; mix-blend-mode: multiply; pointer-events: none;
+  -webkit-mask: linear-gradient(to right, #0000, #000 40%), linear-gradient(#000 70%, #0000); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, #0000, #000 40%) intersect, linear-gradient(#000 70%, #0000); }
+.hero > * { position: relative; max-width: 32rem; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.04; margin: 0 0 1.5rem; }
+.hero p { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1.25rem; }
+.hero p:last-child { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: 1.0625rem; }
+.stories, .tenets { margin: clamp(3rem, 8vw, 6rem) var(--gutter) 0; }
+.tenets { margin-top: 2rem; }
+.stories h2, .tenets h2 { font-size: 2rem; margin: 0 0 2rem; }
+.stories .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.tenets ol { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tenets li { margin: 0; padding: 1.75rem 2rem 0 0; position: relative; border-top: 1px solid var(--ink); }
+.tenets li::before { content: ""; position: absolute; top: -.5rem; left: 0; width: 1rem; height: 1rem; border-radius: 50%; border: .3rem solid var(--c); background: var(--paper); }
+.tenets li:nth-child(4n+1) { --c: var(--blue); } .tenets li:nth-child(4n+2) { --c: var(--pink); }
+.tenets li:nth-child(4n+3) { --c: var(--yellow); } .tenets li:nth-child(4n) { --c: var(--teal); }
+
+/* Introduction: the definition opens the essay */
+.definition { font: 1.5rem/1.5 var(--serif); padding-bottom: 1rem; }
+.definition p { margin: 0; }
+
+/* Zine: the pages are already on paper, so they are shown as they are */
+.zine p { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+.zine img { width: 100%; aspect-ratio: 1103 / 1578; mix-blend-mode: normal; }
+
+/* Showcase */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 2.5rem 1.75rem; }
+.cards article { position: relative; border-top: 1px solid var(--ink); padding-top: 1rem; }
+.cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; margin-bottom: 1rem; }
+.cards h3 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.cards p { margin: 0; font-size: 1rem; line-height: 1.5; }
+.cards .fill { object-fit: cover; mix-blend-mode: normal; }
+.cards h3 a { color: inherit; text-decoration: none; }
+.cards h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card is clickable */
+.cards .links { position: relative; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .6rem; }
+.cards article:hover h3 a { text-decoration: underline 2px var(--pink); text-underline-offset: .25em; }
+
+@media (max-width: 56rem) {
+  .layout, .wide .layout { grid-template-columns: minmax(0, 1fr); }
+  .layout > main:only-child { grid-column: 1; }
+  .section { flex-flow: row wrap; gap: 0 1.5rem; margin-bottom: 2rem; }
+  .tenets ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+}
+@media (max-width: 40rem) {
+  header { flex-direction: column; gap: .25rem; }
+  header nav { gap: 0 1.25rem; font-size: 1rem; }
+  .hero { margin-top: 0; padding-top: 13rem; min-height: 0; }
+  .hero::before { inset: 0 0 auto; height: 15rem; -webkit-mask: linear-gradient(#0000, #000 15% 60%, #0000); mask: linear-gradient(#0000, #000 15% 60%, #0000); }
+  .definition { font-size: 1.25rem; }
+  .tenets ol { grid-template-columns: minmax(0, 1fr); }
+}

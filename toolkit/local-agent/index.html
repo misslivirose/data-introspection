@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using Ollama for Sentiment Analysis - The Data Introspection Project</title>
+  <link rel="canonical" href="https://misslivirose.github.io/data-introspection/toolkit/local-agent/">
+  <meta property="og:title" content="Using Ollama for Sentiment Analysis">
+  <meta property="og:site_name" content="The Data Introspection Project">
+  <link rel="icon" href="/data-introspection/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/data-introspection/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="name" href="/data-introspection/">The Data Introspection Project</a>
+    <nav aria-label="Main">
+      
+      
+      
+      <a href="/data-introspection/introduction/">Introduction</a>
+      
+      
+      
+      <a href="/data-introspection/toolkit/personal-database/" aria-current="true">Toolkit</a>
+      
+      
+      
+      <a href="/data-introspection/showcase/">Showcase</a>
+      
+      
+      
+      <a href="/data-introspection/projects-we-love/">Our Inspiration</a>
+      
+    </nav>
+  </header>
+  
+<div class="layout">
+  
+  <nav class="section" aria-label="Toolkit">
+    <a href="/data-introspection/toolkit/personal-database/">Creating a Personal Database</a><a href="/data-introspection/toolkit/local-agent/" aria-current="page">Using AI for Sentiment Analysis</a>
+  </nav>
+  
+  <main id="content">
+    <h1>Using Ollama for Sentiment Analysis</h1>
+    <h2 id="sentiment-analysis" tabindex="-1">Sentiment Analysis</h2>
+<p>Sentiment analysis is the practice of assessing the likely attitude or opinion expressed through natural language. In machine learning, sentiment analysis is used to estimate emotion present in text/image/video, and can be used to classify postive, neutral, or negative feelings.</p>
+<blockquote>
+<p>Note: We would be remiss to not call out the fact that machine learning sentiment analysis is not without flaws. Using AI to label sentiment on posts introduces a level of bias and randomness. We chose to proceed given the size of our personal dataset, but take the output with caution.</p>
+</blockquote>
+<h2 id="using-ollama" tabindex="-1">Using Ollama</h2>
+<p>The Data Introspection Project contains several scripts that use <a href="https://ollama.com">Ollama</a> to create entries in your <a href="/data-introspection/toolkit/personal-database/">personal database</a> that:</p>
+<ol>
+<li>Assigns a single word <code>sentiment</code> to each row in your database</li>
+<li>Assigns a <code>sentiment_score</code> to each row in the database based on the single word <code>sentiment</code> stored for each message</li>
+</ol>
+<p>The <a href="https://github.com/misslivirose/data-introspection/blob/main/scripts/sentiment.py"><code>sentiment.py</code></a> script populates the sentiment string through a long series of local Ollama calls. We ran this using <code>llama3.1:latest</code>, which has 8B parameters and a context window of 128k characters. The model size is 4.9GB on disk.</p>
+<p>The script parses through each row of the <code>db.sqlite</code> database <code>content</code> table and sends the <code>message</code> string in a request to Ollama with the prompt: &quot;Give a one-word sentiment that best describes the following message. Respond with only one word.&quot;</p>
+<p>For a ~200k row database, it took roughly three hours to compute the <code>sentiment</code> for the entire database for sentiment only, and another three hours to compute the <code>sentiment_score</code> on a machine with two Nvidia 4090 GPUs and 64GB of RAM. This translated to just under 30M tokens for assigning sentiment labels.</p>
+<p>The <a href="https://github.com/misslivirose/data-introspection/blob/main/scripts/sentiment_score.py"><code>sentiment_score.py</code></a> script is essentially the exact same script, but instead of sending the message to Ollama and asking for a word describing the sentiment, it sends the sentiment and asks for a score between 0-1.</p>
+<h2 id="sample-assessment" tabindex="-1">Sample Assessment</h2>
+<p>The following shows a few examples of how llama3.1:8b assessed and scored various messages from a personal dataset of Facebook messages.</p>
+<pre><code>YEAR|MONTH|MESSAGE|PLATFORM|SENTIMENT|SENTIMENT_SCORE
+2008|1|i really hate that {redacted} and i are still not talking. it makes me sad.|Facebook|Sadness|0.3
+2011|4|Thanks again for talking to me yesterday :)|Facebook|Appreciative|1.0
+2018|2|♥ Do you wanna hug because the sad satellite man?|Facebook|Silly|0.6
+
+</code></pre>
+
+    
+  </main>
+</div>
+
+  <footer>
+    <p>Copyright © 2024 - 2027 Liv Erickson</p>
+    <p><a href="https://github.com/misslivirose/data-introspection">GitHub</a><a href="https://linkedin.com/in/liv-erickson" rel="me">LinkedIn</a></p>
+  </footer>
+</body>
+</html>
