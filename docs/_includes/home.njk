@@ -1,2 +1,11 @@
 {% extends "base.njk" %}
-{% block main %}<main id="content">{{ content | safe }}</main>{% endblock %}
+{% block main %}
+<main id="content">
+{{ content | safe }}
+{% for group in showcase %}{% if group.home %}
+<div class="stories">
+{% include "cards.njk" %}
+</div>
+{% endif %}{% endfor %}
+</main>
+{% endblock %}

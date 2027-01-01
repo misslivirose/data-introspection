@@ -1,0 +1,12 @@
+<h2>{{ group.title }}</h2>
+<div class="cards">
+  {% set here = "home" if page.url == "/" else "showcase" %}
+  {% for item in group["items"] %}{% if not item.only or item.only == here %}
+  <article>
+    {% if item.image %}<img{% if item.fill %} class="fill"{% endif %} src="{{ item.image }}" alt="" loading="lazy">{% endif %}
+    <h3><a href="{{ item.link }}">{{ item.title }}</a></h3>
+    {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+    {% if item.links %}<p class="links">{% for l in item.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}
+  </article>
+  {% endif %}{% endfor %}
+</div>

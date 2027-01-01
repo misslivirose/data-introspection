@@ -3,8 +3,11 @@
 #   text          one line about it
 #   fill: true    crop the image to fill its frame (for pictures, not charts)
 #   links         extra links under the text
+#   only          `home` or `showcase`, to show the card on just that page
+# A group with `home: true` is also shown on the home page.
 
 - title: Data Stories
+  home: true
   items:
     - title: Search the Sky
       link: https://liverickson.com/search-the-sky/
@@ -31,7 +34,13 @@
         - { label: Explore the data, url: "https://liverickson.com/band-class/" }
         - { label: How I did it, url: "https://liverickson.com/introducing-band-class/" }
 - title: Visualizations
+  home: true
   items:
+    - title: Monthly Post Sentiment by Platform
+      only: home
+      link: /img/distribution-monthly-by-platform.png
+      image: /img/distribution-monthly-by-platform.png
+      text: A graph generated in R using ggplot to show the mean sentiment score month by month across Facebook and LinkedIn
     - title: Total Monthly Mean
       link: /showcase/visualizations/#total-monthly-mean
       image: /img/monthly_with_trendline.png
@@ -41,6 +50,7 @@
       image: /img/sentiment_over_time.png
       text: A trendline of positivity in Facebook messages and how it changes month over month.
     - title: Word Cloud
+      only: showcase
       link: /showcase/visualizations/#word-cloud
       image: /img/sentiment_wordcloud.png
       text: A word cloud generated with python using the WordCloud package, scaled with frequency of sentiment.
